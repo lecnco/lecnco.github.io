@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>SHOETOPIA | Home</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="brand-container"><img src="https://github.com/NicoleBundalian/nikeshoe/blob/main/1000072915.png?raw=true" class="main-logo"><div class="logo-text">SHOETOPIA</div></div>
+        <div class="search-container"><input type="text" placeholder="Search..." class="search-input"></div>
+        <nav>
+            <a href="index.html" class="active">Home</a>
+            <a href="shoes-list.html">Shoes</a>
+            <a href="about.html">About</a>
+        </nav>
+    </header>
+
+    <main class="container" id="mainContainer">
+        <div class="content">
+            <div class="urgency-banner" style="background:#ffcc00; color:black; padding:5px 10px; border-radius:20px; display:inline-block; font-size:12px; margin-bottom:10px;">🔥 LIMITED STOCK</div>
+            <h1>AIR JORDAN 1</h1>
+            <div id="timer" style="font-size: 40px; color: #ff0000; margin: 20px 0;">02:00:00</div>
+           
+            <div class="color-picker" style="display:flex; gap:15px; margin:20px 0;">
+                <span style="width:20px; height:20px; border-radius:50%; background:red; cursor:pointer;" onclick="changeShoe('#440000', 'https://raw.githubusercontent.com/NicoleBundalian/nicolebundalianjordanshoes/refs/heads/main/JordanShoes/1000072898.png')"></span>
+                <span style="width:20px; height:20px; border-radius:50%; background:blue; cursor:pointer;" onclick="changeShoe('#002244', 'https://raw.githubusercontent.com/NicoleBundalian/nicolebundalianjordanshoes/refs/heads/main/JordanShoes/1000072900.png')"></span>
+                <span style="width:20px; height:20px; border-radius:50%; background:grey; cursor:pointer;" onclick="changeShoe('#222222', 'https://raw.githubusercontent.com/NicoleBundalian/nicolebundalianjordanshoes/refs/heads/main/JordanShoes/1000072899.png')"></span>
+            </div>
+           
+            <button class="btn-metal">SECURE YOUR PAIR</button>
+        </div>
+        <div class="image-box"><img src="https://raw.githubusercontent.com/NicoleBundalian/nicolebundalianjordanshoes/refs/heads/main/JordanShoes/1000072898.png" id="mainShoe"></div>
+    </main>
+
+    <script>
+        function changeShoe(color, img) {
+            document.getElementById('mainContainer').style.setProperty('--glow-color', color);
+            document.getElementById('mainShoe').src = img;
+        }
+        // Basic Timer
+        let t = 7200;
+        setInterval(() => {
+            let m = Math.floor(t/60); let s = t%60;
+            document.getElementById('timer').textContent = `02:${m < 10 ? '0'+m : m}:${s < 10 ? '0'+s : s}`;
+            if(t > 0) t--;
+        }, 1000);
+    </script>
+</body>
+</html>
+
+
